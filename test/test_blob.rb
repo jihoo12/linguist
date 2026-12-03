@@ -305,6 +305,13 @@ class TestBlob < Minitest::Test
     assert sample_blob("Go/testdata/foo.yml").vendored?
   end
 
+  def test_jihoo_language
+    blob = sample_blob_memory("Jihoo/ring-buffer.jh")
+    assert_equal "Jihoo", blob.language.name
+    assert_equal "source.jihoo", blob.language.tm_scope
+    assert_predicate blob, :include_in_language_stats?
+  end
+
   def test_language
     # Failures are reasonable in some cases, such as when a file is fully valid in more than one language.
     allowed_failures = {

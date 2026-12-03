@@ -1,0 +1,29 @@
+// SPDX-License-Identifier: MIT
+// Fixed-size ring cursor for an undoable event buffer.
+
+struct Cursor {
+    read: u64
+    write: u64
+}
+
+const SLOT_MASK: u64 = 0xff
+
+fn enqueue(inout cursor: Cursor) {
+    cursor.write +%= 1
+}
+
+fn undo_enqueue(inout cursor: Cursor) {
+    cursor.write -%= 1
+}
+
+fn queued(read: u64, write: u64) -> u64 {
+    (write -% read) & SLOT_MASK
+}
+
+fn main() {
+    var cursor = Cursor { read: 254, write: 255 }
+    enqueue(&cursor)
+    assert(queued(cursor.read, cursor.write) == 2, "enqueue crosses the ring boundary")
+    undo_enqueue(&cursor)
+    assert(queued(cursor.read, cursor.write) == 1, "undo restores the pending event count")
+}

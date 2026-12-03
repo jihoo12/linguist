@@ -97,6 +97,9 @@ class GrammarList
       when "https://svn.edgewall.org/repos/genshi/contrib/textmate/Genshi.tmbundle/Syntaxes/Markup%20Template%20%28XML%29.tmLanguage"
         short_url = "genshi.edgewall.org/query"
         long_url  = "https://genshi.edgewall.org/query"
+      when %r{\Ahttps://raw\.githubusercontent\.com/([^/]+/[^/]+)/[0-9a-f]{40}/}
+        short_url = Regexp.last_match(1)
+        long_url  = "https://github.com/#{short_url}"
       when "vendor/grammars/oz-tmbundle/Syntaxes/Oz.tmLanguage"
         short_url = "eregon/oz-tmbundle"
         long_url  = "https://github.com/eregon/oz-tmbundle"
